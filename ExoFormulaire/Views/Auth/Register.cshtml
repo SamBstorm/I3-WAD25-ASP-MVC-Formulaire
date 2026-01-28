@@ -1,0 +1,79 @@
+﻿@using Microsoft.AspNetCore.Mvc.ModelBinding
+@if(!ViewContext.ModelState.IsValid && TempData.ContainsKey("message"))
+{
+    <div class="alert alert-danger">
+        <p>@TempData["message"]</p>
+    </div>
+}
+
+<form method="post">
+    <div>
+        <label for="email">Adresse email : </label>
+        <input type="email" id="email" name="email" placeholder="Votre adresse électronique" required/>
+        @if(ViewContext.ModelState["Email"]?.Errors.Count > 0)
+        {
+            foreach (ModelError error in ViewContext.ModelState["Email"].Errors)
+            {
+                <p class="text-danger">@error.ErrorMessage</p> 
+            }
+        }
+    </div>
+    <div>
+        <label for="password">Mot de passe : </label>
+        <input type="password" id="password" name="password" placeholder="Votre mot de passe" required />
+        @if (ViewContext.ModelState["Password"]?.Errors.Count > 0)
+        {
+            foreach (ModelError error in ViewContext.ModelState["Password"].Errors)
+            {
+                <p class="text-danger">@error.ErrorMessage</p>
+            }
+        }
+    </div>
+    <div>
+        <label for="confirmPassword">Confirmation : </label>
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Veuillez confirmer votre mot de passe" required />
+        @if (ViewContext.ModelState["ConfirmPassword"]?.Errors.Count > 0)
+        {
+            foreach (ModelError error in ViewContext.ModelState["ConfirmPassword"].Errors)
+            {
+                <p class="text-danger">@error.ErrorMessage</p>
+            }
+        }
+    </div>
+    <div>
+        <label for="lastname">Nom de famille : </label>
+        <input type="text" id="lastname" name="lastname" placeholder="Votre nom de famille" required />
+        @if (ViewContext.ModelState["LastName"]?.Errors.Count > 0)
+        {
+            foreach (ModelError error in ViewContext.ModelState["LastName"].Errors)
+            {
+                <p class="text-danger">@error.ErrorMessage</p>
+            }
+        }
+    </div>
+    <div>
+        <label for="firstname">Prénom : </label>
+        <input type="text" id="firstname" name="firstname" placeholder="Votre prénom" required />
+        @if (ViewContext.ModelState["FirstName"]?.Errors.Count > 0)
+        {
+            foreach (ModelError error in ViewContext.ModelState["FirstName"].Errors)
+            {
+                <p class="text-danger">@error.ErrorMessage</p>
+            }
+        }
+    </div>
+    <div>
+        <label for="birthdate">Date de naissance : </label>
+        <input type="date" id="birthdate" name="birthdate" placeholder="Votre date de naissance" required />
+        @if (ViewContext.ModelState["BirthDate"]?.Errors.Count > 0)
+        {
+            foreach (ModelError error in ViewContext.ModelState["BirthDate"].Errors)
+            {
+                <p class="text-danger">@error.ErrorMessage</p>
+            }
+        }
+    </div>
+    <div>
+        <button type="submit">S'enregistrer</button>
+    </div>
+</form>
